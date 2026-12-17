@@ -41,7 +41,13 @@ import java.util.Set;
 @Component
 public class SubscriptionViewAssembler {
 
-    public static final int ACCESS_CACHE_TTL_SECONDS = 60;
+    /**
+     * Cuánto pueden cachear pos-manager y purchase-manager el nivel de acceso.
+     * Tiene que superar los 30 minutos de inactividad con los que Heroku duerme
+     * un dyno Eco: con 60 s, el POS (que pega en cada request) no deja dormir a billing.
+     * Un cambio de acceso tarda como máximo este plazo en llegar a esos servicios.
+     */
+    public static final int ACCESS_CACHE_TTL_SECONDS = 3600;
 
     private final AccessPolicy accessPolicy;
     private final NoticePolicy noticePolicy;
